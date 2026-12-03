@@ -8,7 +8,7 @@ export const endlessFeedLevel: LevelDefinition = {
   hints: [
     'You will never scroll to the bottom.',
     'Put the mouse down. Try the keyboard.',
-    'Click the level title above, press Tab once, and follow the link that appears.',
+    'Press Tab once, then Enter on the link that appears at the top of the feed.',
   ],
   lesson: {
     headline: 'Keyboard users found the exit first.',

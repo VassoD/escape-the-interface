@@ -24,6 +24,22 @@ describe('EndlessFeed', () => {
     expect(screen.getByRole('link', { name: 'Skip to footer' })).toHaveFocus();
   });
 
+  it('should send the first Tab to the skip link even when the browser would skip links', () => {
+    renderLevel(EndlessFeed);
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    window.dispatchEvent(tab);
+    expect(tab.defaultPrevented).toBe(true);
+    expect(screen.getByRole('link', { name: 'Skip to footer' })).toHaveFocus();
+  });
+
+  it('should leave Tab alone once focus is past the feed', () => {
+    renderLevel(EndlessFeed);
+    screen.getByRole('button', { name: 'Contact us' }).focus();
+    const tab = new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true });
+    window.dispatchEvent(tab);
+    expect(tab.defaultPrevented).toBe(false);
+  });
+
   it('should stop loading after skipping and solve from Contact us', async () => {
     const user = userEvent.setup();
     const { container, onSolve } = renderLevel(EndlessFeed);

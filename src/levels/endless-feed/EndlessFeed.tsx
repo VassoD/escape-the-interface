@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type JSX, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type JSX, type MouseEvent } from 'react';
 import type { LevelProps } from '@/game/types';
 import ui from '@/levels/shared/FakeUi.module.css';
 import styles from './EndlessFeed.module.css';
@@ -14,7 +14,28 @@ export function EndlessFeed({ onSolve }: LevelProps): JSX.Element {
   const [likedIds, setLikedIds] = useState<ReadonlySet<number>>(() => new Set());
   const feedRef = useRef<HTMLDivElement>(null);
   const footerHeadingRef = useRef<HTMLHeadingElement>(null);
+  const skipLinkRef = useRef<HTMLAnchorElement>(null);
   const hasSkippedRef = useRef(false);
+
+  // Safari and Firefox on macOS skip links on Tab by default, so the first Tab is routed here by hand.
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key !== 'Tab' || event.shiftKey) return;
+      const feed = feedRef.current;
+      const skipLink = skipLinkRef.current;
+      if (feed === null || skipLink === null) return;
+      const active = document.activeElement;
+      const isBeforeFeed =
+        active === null ||
+        active === document.body ||
+        (feed.compareDocumentPosition(active) & Node.DOCUMENT_POSITION_PRECEDING) !== 0;
+      if (!isBeforeFeed || feed.contains(active)) return;
+      event.preventDefault();
+      skipLink.focus();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const posts = useMemo(() => Array.from({ length: postCount }, (_, index) => buildPost(index)), [postCount]);
 
@@ -45,7 +66,7 @@ export function EndlessFeed({ onSolve }: LevelProps): JSX.Element {
 
   return (
     <div ref={feedRef} className={`${ui.surface} ${styles.feed}`} onScroll={handleScroll}>
-      <a href="#feed-footer" className={styles.skipLink} onClick={skipToFooter}>
+      <a ref={skipLinkRef} href="#feed-footer" className={styles.skipLink} onClick={skipToFooter}>
         Skip to footer
       </a>
 
