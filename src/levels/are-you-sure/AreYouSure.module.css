@@ -1,0 +1,77 @@
+.page {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  min-height: 28rem;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.page p {
+  margin: 0;
+}
+
+.subscription {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.25rem;
+  border: 1px solid var(--fake-border);
+  border-radius: 6px;
+}
+
+.listName {
+  font-weight: 600;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(15 20 40 / 35%);
+}
+
+.dialog {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  display: grid;
+  gap: 0.9rem;
+  width: min(22rem, 85%);
+  padding: 1.25rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(15 20 40 / 25%);
+  animation: pop 160ms ease-out;
+}
+
+.dialogHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 1rem;
+}
+
+.dialogHeader h3 {
+  font-size: 17px;
+}
+
+.close {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0 0.25rem;
+  color: var(--fake-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}

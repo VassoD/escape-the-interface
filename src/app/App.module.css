@@ -1,0 +1,7 @@
+.shell {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  padding-bottom: 6rem;
+}

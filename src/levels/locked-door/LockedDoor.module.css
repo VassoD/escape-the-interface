@@ -1,0 +1,45 @@
+.page {
+  display: grid;
+  gap: 0.75rem;
+  padding: 2rem;
+}
+
+.page p {
+  margin: 0;
+}
+
+.terms {
+  height: 13rem;
+  overflow-y: auto;
+  border: 1px solid var(--fake-border);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  background: var(--fake-subtle);
+}
+
+.termsHeading {
+  font-size: 15px;
+}
+
+.clauses {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.75rem 0 1.25rem;
+  padding-left: 1.25rem;
+  font-size: 14px;
+}
+
+.consent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}

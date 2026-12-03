@@ -1,0 +1,128 @@
+.page {
+  position: relative;
+  min-height: 34rem;
+  overflow: hidden;
+}
+
+.site {
+  padding: 2rem;
+  filter: blur(3px);
+  opacity: 0.5;
+}
+
+.masthead {
+  margin: 0;
+  font: 700 22px Georgia, serif;
+}
+
+.headline {
+  margin: 1rem 0;
+  font: 600 18px Georgia, serif;
+}
+
+.lines {
+  height: 12rem;
+  background: repeating-linear-gradient(to bottom, #d5d9e0 0 10px, transparent 10px 22px);
+}
+
+.banner {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(15 20 40 / 25%);
+}
+
+.banner p {
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--fake-border);
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 0.5rem 0.9rem;
+  font: 500 14px var(--font-ui);
+  color: var(--fake-muted);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--fake-brand);
+  color: var(--fake-text);
+}
+
+.toggles {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toggleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.3rem 0;
+  font-size: 14px;
+}
+
+.switch {
+  appearance: none;
+  position: relative;
+  width: 2.4rem;
+  height: 1.35rem;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--fake-border);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 150ms ease;
+}
+
+.switch:checked {
+  background: var(--fake-brand);
+}
+
+.switch:checked::after {
+  transform: translateX(1.05rem);
+}
+
+.notice {
+  min-height: 1.3em;
+  font-size: 13px;
+  color: var(--fake-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.acceptAll {
+  padding-inline: 2.5em;
+}

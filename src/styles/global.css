@@ -1,0 +1,71 @@
+:root {
+  --aegean: #1c2fd6;
+  --aegean-deep: #13209a;
+  --chalk: #f7f8fc;
+  --ink: #0a1033;
+  --mist: #b9c0f2;
+  --signal: #ffd23f;
+  --alarm: #ff6a57;
+
+  --font-frame: 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Classical scale, ratio 1.25, with a fluid display size for the title. */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: clamp(2.441rem, 6vw, 3.815rem);
+  --step-6: clamp(3.4rem, 12vw, 9.3rem);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 106.25%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--aegean);
+  color: var(--chalk);
+  font-family: var(--font-frame);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

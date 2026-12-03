@@ -1,0 +1,61 @@
+.screen {
+  display: grid;
+  gap: 1.75rem;
+  padding-top: clamp(1rem, 6vw, 5rem);
+  max-width: 44rem;
+}
+
+.headline {
+  text-wrap: balance;
+  font-size: var(--step-6);
+  font-weight: 650;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+}
+
+.headline:focus {
+  outline: none;
+}
+
+.summary {
+  font-size: var(--step-2);
+  line-height: 1.25;
+  color: var(--mist);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  padding-bottom: 0.75rem;
+  text-align: left;
+  color: var(--mist);
+  font-size: var(--step--1);
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 0.5rem 0.6rem 0;
+  border-bottom: 1px solid rgb(185 192 242 / 40%);
+  text-align: left;
+  font-weight: 400;
+}
+
+.table thead th {
+  color: var(--mist);
+  font-size: var(--step--1);
+}
+
+.table td {
+  width: 5.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+}

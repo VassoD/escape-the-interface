@@ -1,0 +1,35 @@
+.primary,
+.quiet {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-frame);
+}
+
+.primary {
+  padding: 0.7em 1.4em;
+  border-radius: 0.35rem;
+  background: var(--chalk);
+  color: var(--ink);
+  font-size: var(--step-0);
+  font-weight: 600;
+  transition: background 120ms ease;
+}
+
+.primary:hover {
+  background: var(--signal);
+}
+
+.quiet {
+  padding: 0.35em 0;
+  background: none;
+  color: var(--chalk);
+  font-size: var(--step-0);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.quiet:hover {
+  text-decoration-thickness: 2px;
+}

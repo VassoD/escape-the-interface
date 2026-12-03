@@ -1,0 +1,50 @@
+.page {
+  display: grid;
+  gap: 1.75rem;
+  padding: 2rem;
+}
+
+.letter {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid var(--fake-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.letter p {
+  margin: 0;
+}
+
+/* Ink the same colour as the paper. Selecting it is the only way to read it with your eyes. */
+.invisible {
+  padding: 1.25rem 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.invisible::selection {
+  background: var(--fake-text);
+  color: #fff;
+}
+
+.form {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form p {
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.row input {
+  flex: 1 1 12rem;
+}

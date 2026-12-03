@@ -1,0 +1,86 @@
+/* The levels imitate ordinary web UI on purpose, so they use system fonts and a generic brand colour. */
+.surface {
+  --fake-brand: #1f7a5c;
+  --fake-brand-dark: #165b44;
+  --fake-text: #1d2129;
+  --fake-muted: #5b6270;
+  --fake-border: #c9ced8;
+  --fake-subtle: #f1f3f6;
+
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--fake-text);
+}
+
+.surface h2,
+.surface h3 {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid var(--fake-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--fake-text);
+  padding: 0.55em 1.1em;
+  font: 500 15px var(--font-ui);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--fake-subtle);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  border-color: var(--fake-brand);
+  background: var(--fake-brand);
+  color: #fff;
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--fake-brand-dark);
+}
+
+.link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--fake-muted);
+  font: 13px var(--font-ui);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.input {
+  border: 1px solid var(--fake-border);
+  border-radius: 6px;
+  padding: 0.55em 0.75em;
+  font: 15px var(--font-ui);
+  color: var(--fake-text);
+  background: #fff;
+}
+
+.muted {
+  color: var(--fake-muted);
+}
+
+.error {
+  color: #b42318;
+  font-size: 14px;
+}
